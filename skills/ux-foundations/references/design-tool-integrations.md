@@ -59,8 +59,10 @@ quiet substitution is not.
    - representative frames/screens → layout & grid rules; early screen hints
 3. **Normalize** into semantic role-based tokens (the tool may use raw names;
    assign roles from usage, confirm with the user).
-4. **Record fidelity**: values pulled from a tool are exact — say so in
-   Provenance; anything the tool doesn't expose goes to Known Gaps.
+4. **Record fidelity** per the source rule (design-md-guide §9): `exact` only
+   when values were read from variables or a published design system;
+   `mapped` when inferred from generated code or unstructured fills. Say which
+   in Provenance; anything the tool doesn't expose goes to Known Gaps.
 5. **Play back and confirm** before codifying.
 
 If the tool exposes more than we model (prototypes, auto-layout rules, motion),
@@ -112,7 +114,8 @@ Connected via the Figma MCP. The high-value fetches, mapped:
 
 Practical notes: prefer *published library* styles/components over ad-hoc local
 ones (they represent the intended system); if the file has no variables and
-only raw fills, treat it closer to Mode 2 fidelity and say so in Provenance.
+only raw fills, the values are read but their roles are inferred — record
+`mapped` and say so in Provenance.
 
 ## Claude Design
 
