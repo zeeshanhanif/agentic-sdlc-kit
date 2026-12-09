@@ -27,6 +27,9 @@ rename is a manifest-entry update too, same discipline as everything else.
 
 - **Strategy & source:** registered (tool + locator) | generated (tool +
   locator) | code-native (this section is the design).
+- **Tier:** standard | signature. Signature screens add the review: result
+  (approved / deferred / …), by whom, the chosen option if options were
+  offered, and the reference snapshot path (or why there is none).
 - **Composition:** which design.md components, arranged how — layout per the
   system's grid/layout rules; the surface's nav/shell context.
 - **Content & data mapping:** which contract fields appear where, citing
@@ -75,6 +78,11 @@ toward ux-foundations, with the reasoning) | **Does not compose** (back to
 ux-foundations before features proceed). This section is the document's
 point — it leads, with the *why*, never a bare flag.
 
+**Visual bar:** **meets** the Visual Language and differentiation statement
+(signed off by <who>, <date>) | **below** (what falls short, and the
+escalation filed toward ux-foundations). Signature screens: N approved,
+N deferred.
+
 ## SCR-XXX-NNN — <Screen name>
 *(same per-screen shape as ui-design.md, with:)*
 - **Content:** representative placeholder data shapes — no contracts exist
@@ -91,4 +99,5 @@ screens exposed it, the proposed addition.
 A simple screen's section can be a few lines; states that are trivially
 standard reference the system's conventions in one line. What's never
 compressed: the fixed heading formats (locators depend on them), honest
-conformance results, and — anchor mode — the verdict with its reasoning.
+conformance results, and — anchor mode — the verdict with its reasoning and
+the visual bar.
