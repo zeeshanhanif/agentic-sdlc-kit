@@ -22,18 +22,21 @@ fidelity always; `source` populated only in tool mode; see design-md-guide.md
 
 ## Mode 1 — Research (no design source)
 
-The user wants a direction proposed. Ground it, don't invent it:
+The user wants a direction found. Ground it, diverge, and let the user choose
+by looking — `references/visual-direction-guide.md` carries the protocol:
 
 1. From the SRS: the audience (§2.3), the product's domain and tone (§1.2), and
    any brand constraints (§2.5).
-2. Research comparable products and current design-system conventions for this
-   domain and audience (web access permitting; otherwise propose from expertise
-   and say so). Look for what the audience already trusts — a healthcare portal
-   and a gaming site earn trust differently.
-3. Propose 1–2 candidate directions, each as: a feeling in two adjectives, a
-   palette (with hex), a type pairing, a density/spacing character, and one
-   reference product per direction. Let the user pick or blend.
-4. Codify the confirmed direction into tokens.
+2. Collect the taste inputs: references, anti-references, competitors to stand
+   apart from, a differentiation statement.
+3. Research comparable products and the user's references (web access
+   permitting; otherwise work from expertise and say so) — to learn the
+   category's conventions and what the audience already trusts (a healthcare
+   portal and a gaming site earn trust differently), *and* to find where to
+   stand apart from it.
+4. Diverge into three directions, render them, and let the user pick or blend.
+   A choice from text alone needs the user's explicit decision not to look.
+5. Codify the confirmed direction: design.md §1 Visual Language, then tokens.
 
 ## Mode 2 — Extract from images
 
@@ -62,7 +65,9 @@ codebase** extraction — see variants).
    family, tell me").
 3. Fill what images can't show (focus states, error states, breakpoints) from
    the elicitation defaults, and list them in Known Gaps.
-4. Codify on confirmation.
+4. Codify on confirmation. Images rarely state a visual language: write
+   design.md §1 from what they show (visual-direction guide §6) and list the
+   rest in Known Gaps. `direction_review: from-source`.
 
 ## Mode 3 — Ingest a design file
 
@@ -79,7 +84,10 @@ heading.
    adjust and record; internal contradictions → ask).
 3. Where the file names raw values without roles ("Forest Green #146128"),
    assign the semantic role from its described usage.
-4. Play back the normalized system; confirm; codify.
+4. Play back the normalized system; confirm; codify. If the file defines values
+   but no visual language (common for brand books), write design.md §1 per the
+   visual-direction guide §6 and record the gaps. `direction_review:
+   from-source`.
 
 ## Mode 4 — Connect a design tool (MCP)
 
@@ -101,7 +109,9 @@ Detection, the connection paths, and per-tool specifics live in
 fetch; it also covers the case where the mode is chosen and nothing is
 connected. When the connected tool has no section there, apply the generic
 mapping above. Fetch, map, play back (including anything the tool exposes that
-we don't model — note it), confirm, codify.
+we don't model — note it), confirm, codify. Record `direction_review:
+from-source` — or `visual` when directions were explored on the tool's canvas
+before its system was built (visual-direction guide §3).
 
 ---
 
