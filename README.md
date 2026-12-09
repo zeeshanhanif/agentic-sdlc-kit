@@ -749,6 +749,7 @@ skills/ux-foundations/
 └── references/
     ├── elicitation-guide.md        # UX interview; personas confirmed from the SRS
     ├── source-modes.md             # the 4 design-source acquisition modes
+    ├── visual-direction-guide.md   # research mode: taste inputs, diverge, render, choose
     ├── design-tool-integrations.md # Mode 4: detect/connect a tool, per-tool fetches
     ├── design-system-guide.md      # the shared core: tokens, components, a11y, voice
     ├── surface-profile-guide.md    # per-surface layer: IA, flows, screen inventory (SCR IDs)

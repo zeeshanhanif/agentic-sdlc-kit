@@ -364,9 +364,9 @@ Only what must not break. Full behaviour lives in each `SKILL.md`.
   verify instruction is the thing that matters, not a timestamp.
 - Hand-offs: the **SCR-ID screen inventory** feeds planning and ui-design;
   `design.md` + `tokens.json` are wired into the repo by scaffolding.
-- References: `elicitation-guide`, `source-modes`, `design-tool-integrations`,
-  `design-system-guide`, `surface-profile-guide`, `design-md-guide`,
-  `document-template`, `diagram-guide`.
+- References: `elicitation-guide`, `source-modes`, `visual-direction-guide`,
+  `design-tool-integrations`, `design-system-guide`, `surface-profile-guide`,
+  `design-md-guide`, `document-template`, `diagram-guide`.
 
 ### `implementation-planning`
 
