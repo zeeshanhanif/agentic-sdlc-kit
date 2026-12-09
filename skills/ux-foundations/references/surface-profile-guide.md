@@ -55,14 +55,39 @@ recycled once assigned; amendments add with the next free number, and removed
 screens are tombstoned (marked `Removed`), never renumbered — downstream slices
 reference these IDs.
 
-List each screen as: ID, name, one-line purpose, and, where useful, its key
-states (empty / loading / error / populated) and the core or surface-specific
-components it composes. A table works well:
+List each screen as: ID, name, one-line purpose, tier, and, where useful, its
+key states (empty / loading / error / populated) and the core or
+surface-specific components it composes. A table works well:
 
-| ID | Screen | Purpose | Key states |
-| :-- | :----- | :------ | :--------- |
-| SCR-ADM-001 | Dashboard | At-a-glance ops overview | loading, empty |
-| SCR-ADM-002 | Orders List | Browse/filter all orders | empty, error |
+| ID | Screen | Purpose | Tier | Key states |
+| :-- | :----- | :------ | :--- | :--------- |
+| SCR-ADM-001 | Dashboard | At-a-glance ops overview (signature: first screen staff see each day) | signature | loading, empty |
+| SCR-ADM-002 | Orders List | Browse/filter all orders | standard | empty, error |
+
+**Tier** — `signature` or `standard`. Signature screens get a visual review
+before the feature loop (ui-design); everything else stays consistency-first.
+- **Signature** = stakeholder-visible, first-impression, or brand-defining —
+  typically the landing page, onboarding, the primary home or dashboard, the
+  key conversion screen. When unsure, it's standard.
+- **You propose, the user confirms.** Give each signature screen a one-line
+  reason in its Purpose cell (keep the Tier cell to the bare word — downstream
+  checks read it), and confirm tiers in the same playback as the surface
+  code — no extra round of questions. Base the proposal on what you already
+  read: public versus internal surface, the SRS personas and vision, the entry
+  and conversion screens of the key flows, who must sign off.
+- **Keep it small.** Typically 1–3 per surface; zero is legitimate (an
+  internal admin portal often has none). If more than about a fifth of a
+  surface's screens are signature, justify each or trim — every one costs a
+  review.
+- **Flows.** Where the first impression spans several steps (onboarding,
+  checkout), consider each step; marking all of them is legitimate with a
+  reason.
+- **Changing a tier later** is an inventory amendment. Standard → signature:
+  the screen now needs a review (recorded as deferred if it's already built).
+  Signature → standard: no review needed; existing review records stay as
+  history.
+- **No Tier column** (an inventory from before 2.1.0) means every screen is
+  standard.
 
 Organize by the IA sections. Aim for completeness of breadth (every screen a
 user can reach) even though each screen's detailed design comes later, per
