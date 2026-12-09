@@ -66,6 +66,33 @@ quiet substitution is not.
 If the tool exposes more than we model (prototypes, auto-layout rules, motion),
 note its existence in Known Gaps rather than force-fitting it.
 
+## Exploring directions in a tool
+
+Research mode can run its direction boards on a tool that generates (see
+`visual-direction-guide.md` §3). If the user then has the tool build a design
+system from the chosen direction, ingest that system with the protocol above.
+Record `mode: tool`, fidelity per the source rule (design-md-guide §9), and
+`direction_review: visual`; the prose provenance says the direction was
+explored on the tool's canvas.
+
+## Loading the kit's system into a tool
+
+When a tool can import a design system, the project's own system can be loaded
+into it so later generation (ui-design) builds on it instead of the tool's
+defaults. Values stay authoritative in tokens.json and design.md — the tool
+holds a copy. Five rules keep the copy cheap and safe:
+
+1. **Only with a connected tool and an upcoming generation.** No tool, nothing
+   to do.
+2. **Offered, never automatic** — the user agrees to the first push.
+3. **The system only.** Never ask the tool to regenerate existing screens;
+   ui-design's re-verification flags affected screens and the user decides.
+4. **Only when stale.** Push right before a generation, and only when
+   design.md's "Last updated" date is newer than the last push (ui-design
+   records it in the design manifest).
+5. **Never into a Mode 4 source.** There, values flow tool → kit only;
+   writing back could overwrite the user's own design work.
+
 ---
 
 ## Figma
@@ -107,6 +134,10 @@ has no design system and you are reading generated artifacts instead, it is
 
 A design system imported from a repo or codebase is *already* a round-trip of
 someone's real implementation; prefer it over re-deriving from screens.
+
+It supports both routes above: exploring directions on its canvas and building
+a system from the chosen one, and taking in a design system the kit produced.
+Verify the current mechanics against live docs before instructing the user.
 
 **The built-in design skill is not a substitute.** A runtime may offer canvas
 creation without the MCP server connected; that path publishes artifacts but
