@@ -106,7 +106,8 @@ checked), and **binding NFRs measured where cheaply measurable** (a
 response-time bound timed against the local stack — recorded as indicative,
 environment-caveated; a hard perf NFR needing real infrastructure is
 recorded as *pending environment*, never silently skipped). Screens
-spot-checked against their manifest states and conformance claims.
+spot-checked against their manifest states and conformance claims, and
+signature screens against their reference snapshot.
 
 ### Phase 6 — Verdict, report, and routing
 
