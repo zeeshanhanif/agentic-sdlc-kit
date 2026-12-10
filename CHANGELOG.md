@@ -7,7 +7,9 @@ Entries are grouped by date. Releases are tagged, and a release that changes wha
 the plugin ships must bump `version` in `.claude-plugin/plugin.json` — Claude Code
 pins its cache to that string, so plugin users keep the old copy until it changes.
 
-## [Unreleased]
+## [2.1.0] — 2026-12-10
+
+Version bumped to 2.1.0 so plugin users pick up the changes.
 
 Visual-quality gates: you judge how the product looks twice, both before the
 feature loop, and everything after compares against what you approved.
