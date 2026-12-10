@@ -204,6 +204,7 @@ button-primary"), and the one-line layout recipe.
 Single-surface internal tool: compress sections 1/6 to a few lines (§1 still
 keeps the differentiation statement and the "Does not look like" list — one
 line each when the direction is neutral-chosen or there are no
-anti-references), keep 2–5, 7–9 tight. Multi-surface product: full treatment, with per-surface variants (§4)
-carrying real weight. In every case: **complete tokens, complete states,
-explicit gaps** — those three are never compressed.
+anti-references), keep 2–5, 7–9 tight. Multi-surface product: full
+treatment, with per-surface variants (§4) carrying real weight. In every
+case: **complete tokens, complete states, explicit gaps** — those three are
+never compressed.
