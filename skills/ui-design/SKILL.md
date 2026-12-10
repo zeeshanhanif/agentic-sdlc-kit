@@ -183,8 +183,8 @@ or source reference, composition (which design.md components), states,
 contract bindings, decisions, escalations. Anchor mode: `anchor-screens.md`
 **opening with the verdict** that is anchor mode's whole point — **does the
 system compose?** and **does it meet the Visual Language?** (the second needs
-the user's recorded sign-off) — with any system amendments proposed. Keep prose here; the
-manifest stays the machine index.
+the user's recorded sign-off) — with any system amendments proposed. Keep
+prose here; the manifest stays the machine index.
 
 ### Phase 5 — Verify
 

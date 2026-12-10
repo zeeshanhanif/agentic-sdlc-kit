@@ -171,6 +171,6 @@ does the system compose — cleanly / with these amendments (filed) / doesn't
 compose (back to ux-foundations before features proceed) — and does it meet
 design.md's Visual Language and differentiation statement? The second needs
 the user's recorded sign-off; a "no" is filed toward ux-foundations'
-amendment path exactly like a composition failure. Anchor entries carry `feature: anchor` and are first-class
-manifest citizens — later features will find and reuse them via the Phase 2
-manifest lookup.
+amendment path exactly like a composition failure. Anchor entries carry
+`feature: anchor` and are first-class manifest citizens — later features
+will find and reuse them via the Phase 2 manifest lookup.
