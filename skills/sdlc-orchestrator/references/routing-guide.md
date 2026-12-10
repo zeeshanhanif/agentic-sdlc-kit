@@ -22,10 +22,21 @@ defect → routes per the verdict (below); features whose screens list is
 empty skip ui-design (the stage table collapses accordingly — detailed-
 design's plan entry is the authority on whether screens exist).
 
+**Signature reviews** (read from `docs/design-manifest.json`): a
+ui-designed feature with a signature entry whose `visual_review` is
+`pending` or `changes-requested` is not ready to build — see outcome
+routing. `deferred` never stops anything. A manifest without signature
+entries (or from before 2.1.0) changes nothing here.
+
 **The loop front** = the earliest feature in sequence not yet verified. The
 next invocation = that feature's next stage skill. Announce both before
 acting; explicit user naming of a different feature is honored as the
 off-sequence path (same rule the stage skills follow).
+
+**At loop start**, if any inventory signature screen has no manifest entry
+or no `approved`/`deferred` review, recommend ui-design's anchor/signature
+pass first — so review pauses don't scatter across features. A
+recommendation, not a gate; it's computed from the files every time.
 
 ## Invocation contract
 
@@ -62,12 +73,18 @@ trust disk: read the artifacts the stage produced, not a summary of them.
 - **Escalation filed mid-stage** (schema→architecture, screen→design-system,
   divergence→detailed-design) → pause-class. Name the escalation, its owning
   skill, and what resumption looks like. Never resolve it inline.
+- **Signature review awaiting** (before invoking feature-implementation on a
+  ui-designed feature) → pause-class. `pending`: the user owns the next move —
+  give the review through ui-design. `changes-requested`: ui-design owns it —
+  re-run for that feature with the review's note. Never build the screens
+  ahead of the review.
 - **Blocked task** → pause-class. Relay the failure note verbatim (it was
   written to be picked up cold). Repeated blocking on one feature → relay
   feature-implementation's meta-signal: recommend the feature return to
   detailed-design.
-- **Plan complete** → all features verified: summarize, then point at the
-  edges — initial-deployment if never run; the standing recommendation to run the
+- **Plan complete** → all features verified: summarize — listing deferred
+  signature reviews, computed from the manifest, never stored — then point
+  at the edges — initial-deployment if never run; the standing recommendation to run the
   full suites once more post-final-feature is already covered by the last
   acceptance run.
 
