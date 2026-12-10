@@ -7,6 +7,59 @@ Entries are grouped by date. Releases are tagged, and a release that changes wha
 the plugin ships must bump `version` in `.claude-plugin/plugin.json` — Claude Code
 pins its cache to that string, so plugin users keep the old copy until it changes.
 
+## [Unreleased]
+
+Visual-quality gates: you judge how the product looks twice, both before the
+feature loop, and everything after compares against what you approved.
+
+### Added
+- **`ux-foundations` visual-direction guide** (new reference). In research
+  mode it collects your taste inputs, proposes three genuinely different
+  directions, renders them as boards (HTML in docs/design-directions, or in a
+  connected tool) and you choose. A neutral look is an explicit choice, never
+  the default. Boards are disposable evidence, never an authority.
+- **Visual Language** as design.md §1 (personality and differentiation,
+  signature elements, composition, imagery, motion, "does not look like"),
+  plus taste rules in §7. `design_provenance` gains `direction_review` and an
+  optional `references` list.
+- **Tier per screen** (signature | standard) in the screen inventory,
+  proposed by ux-foundations and confirmed by you.
+- **The signature pass** in `ui-design` anchor mode: each signature screen is
+  designed and reviewed by you (or the reviews are deferred once, to run
+  unattended), and the approved snapshot is saved under docs/design-snapshots.
+  The manifest moves to version 2 (`tier`, `visual_review`, `reference`,
+  `policy.visual_review_mode`, `policy.system_push`), upgraded on first write.
+- **Rules for loading the kit's system into a design tool** (offered, never
+  automatic; system only; never into the tool the design came from).
+- **Framework mapping table** in design.md, mapping a component framework's
+  theme variables to token roles; scaffolding wires it and replaces a styling
+  layer's default palette with your tokens.
+- **pipeline-verify checks** for tiers, visual reviews, snapshots, direction
+  references and the mapping table, each skipped for documents from before
+  2.1.0.
+- **Pipeline paths by UX source mode** — a new user guide under docs showing
+  how each source mode moves through the pipeline and where the gates sit.
+
+### Changed
+- **`feature-implementation`** runs the screenshot loop for every strategy,
+  against the approved snapshot, and it is mandatory for signature screens. A
+  match means the same structure and hierarchy plus token values. Screens are
+  built from the system's component layer; outside components realize only
+  what the spec describes and are recorded as `Design-candidate:` commit lines.
+- **`acceptance-verification`** audits signature screens against their
+  snapshot. A comparison against a named reference is evidence; an unanchored
+  taste opinion is not. "Visual comparison not performed" is listed like
+  pending environment, not blocking.
+- **`sdlc-orchestrator`** reads the design manifest: it pauses before building
+  a feature whose signature screen is awaiting review, never for a deferred
+  one, and lists deferred reviews when the plan completes.
+- **`ui-design`** fallback policy is tier-aware; the anchor verdict answers two
+  questions (does the system compose, and does it meet the Visual Language).
+- **Tool-mode fidelity** is `exact` only for values read from the source;
+  values inferred from generated code are `mapped`.
+- **Contributor notes** gain the visual-quality chain contract (§4.14) and the
+  plugin directory's file-type rule.
+
 ## [2.0.7] — 2026-11-09
 
 Version bumped to 2.0.7 so plugin users pick up the change.
