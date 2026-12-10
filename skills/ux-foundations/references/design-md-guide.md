@@ -71,6 +71,30 @@ weight, usage), and rules ("Outfit for all UI text; mono only for code").
 The scales as explicit value lists, each with usage notes ("section gap: 48px;
 component gap: 24px; intra-component padding: 16–24px").
 
+### Framework mapping (only when a framework with theme variables is chosen)
+When a component framework brings its own theme variables (shadcn/ui,
+Material, …), map each one to a kit token role. Decide it once, confirm it
+with the user, and record it here:
+
+| Framework variable | Kit token |
+| :--- | :--- |
+| `--primary` | `--color-cta` |
+| `--destructive` | `--color-danger` |
+| `--ring` | `--color-focus` |
+| `--radius` | `--radius-md` |
+| `--chart-5` | unused |
+
+- **Every** theme variable the framework defines is mapped or marked
+  `unused`. An unmapped variable keeps the framework's built-in value — an
+  off-system leak that passes lint.
+- The table assigns roles only; tokens.json stays the only value source.
+  Role-to-role mapping means dark mode follows without a second table.
+- No framework, or a styling layer without semantic variables (Tailwind
+  alone): no table.
+
+Without it, right values land in the wrong roles — conformance and lint pass,
+the approved design breaks, and each feature guesses differently.
+
 ## 3. Layout & Grid
 Container widths, grid, breakpoints (with what collapses where), page-shell
 structure (header/nav/content/footer heights and behavior), touch-target
