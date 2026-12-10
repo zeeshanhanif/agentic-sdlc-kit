@@ -82,9 +82,14 @@ Plugin-specific, all verified against the live docs:
   feature-implementation", "route to detailed-design's amendment path") and **never
   by a slash form.** `/detailed-design` is wrong for plugin users (they have
   `/agentic-sdlc-kit:detailed-design`); a bare name is correct for everyone. This
-  currently holds across all 61 files — keep it that way.
+  currently holds across every file under `skills/` — keep it that way.
 - The plugin payload is the **whole repo** (`source: "./"`), so anything committed
   at the root ships to every plugin user.
+- **The plugin directory accepts only Markdown, text, JSON, YAML and
+  PNG/JPEG/GIF/WebP/ICO files** from non-Verified organizations; any other file
+  type anywhere in the repo gets the release refused (see 2.0.7). The HTML
+  direction boards and snapshot mocks the skills describe are written into the
+  *user's* project — never commit one here.
 
 ## 3. The twelve skills at a glance
 
