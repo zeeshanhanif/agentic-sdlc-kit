@@ -58,6 +58,20 @@ From ux-foundations' outputs:
   verification check is literal: delete tokens.json's values and the shell
   visibly breaks). Don't hand-copy values into components — the wiring is the
   point.
+- **Framework theme → design.md's framework mapping table.** Theme variables
+  reference the token variables where the framework accepts that; where it
+  demands a value format (bare colour channels, a specific colour space),
+  generate the values from tokens.json — never hand-copy them. Verify the
+  format against live docs. A framework with theme variables but no table in
+  design.md (installed by a generator, say): propose a mapping, confirm it
+  with the user, record it in `scaffold-notes.md`, and flag it as a
+  candidate ux-foundations amendment — design.md isn't yours to write.
+- **A styling layer with a default palette** (Tailwind, for one): replace
+  its colours with the project's tokens so off-system values can't be
+  written (`bg-blue-500` stops existing). Keep the keyword values
+  (`transparent`, `current`, `inherit`); keep `white`/`black` only if the
+  tokens define them. Leave the spacing scale alone. The mechanism differs by
+  version — verify against live docs.
 - **design.md referenced from AGENTS.md**, so every future
   UI session builds inside the system. The shell's own minimal styling (layout,
   nav) uses the tokens, demonstrating the pattern per-slice work will follow.
