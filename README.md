@@ -122,6 +122,11 @@ flowchart TD
 requests and bugs; `pipeline-verify` checks the seams between documents whenever
 you want a health check.
 
+**How the path changes with your design source:** see
+[Pipeline paths by UX source mode](docs/pipeline-paths-by-mode.md). It covers
+where you judge how things look (two gates, both before the loop) and what each
+`ux-foundations` source mode changes.
+
 | # | Skill | Kind | Consumes | Produces |
 | :- | :---- | :--- | :------- | :------- |
 | 1 | [`requirements-engineering`](#requirements-engineering) | one-pass | you (interview) | `docs/srs.md`, `docs/use-cases.md`, `docs/rtm.md` |
@@ -134,7 +139,7 @@ you want a health check.
 | 8 | [`ui-design`](#ui-design) | loop | technical design, design system, screen inventory | `docs/design-manifest.json`, `ui-design.md` · RTM **Design ref** |
 | 9 | [`feature-implementation`](#feature-implementation) | loop | `tasks.md` + both design halves | **code, tests, commits** — developer-done |
 | 10 | [`acceptance-verification`](#acceptance-verification) | loop | the authoritative documents + the repo | `acceptance-report.md` · RTM **Test ref** |
-| 11 | [`sdlc-orchestrator`](#sdlc-orchestrator) | driver | the plan + every feature folder in `docs/` | invocations, routing, `docs/defects.md` |
+| 11 | [`sdlc-orchestrator`](#sdlc-orchestrator) | driver | the plan + every feature folder in `docs/` + the design manifest | invocations, routing, `docs/defects.md` |
 | 12 | [`pipeline-verify`](#pipeline-verify) | checker | every pipeline document in `docs/` (read-only) | `docs/pipeline-verify-report.md` |
 
 ---
@@ -397,6 +402,8 @@ your-project/
 │   ├── implementation-plan.md    # implementation-planning — epics, slices (FEAT IDs), sequence
 │   ├── design-manifest.json      # ui-design — the SCR-keyed screen registry (single writer)
 │   ├── anchor-screens.md         # ui-design (anchor mode)
+│   ├── design-directions/        # ux-foundations (research mode) — direction boards, evidence only
+│   ├── design-snapshots/         # ui-design — approved signature-screen snapshots
 │   ├── scaffold-notes.md         # project-scaffolding — generators, versions, flags, what's stubbed
 │   ├── deployment-notes.md       # initial-deployment — resources, URLs, deploy/rollback, secret *locations*
 │   ├── defects.md                # sdlc-orchestrator — the DEF-NNN ledger (its only artifact)
@@ -704,8 +711,10 @@ adjusted, and the change is recorded.
 never assumes (detection tells it what's *possible*; only you say what's
 *wanted*):
 
-- **Research** a new direction (comparable products, current conventions, your
-  audience) when there's no existing design;
+- **Research** a new direction when there's no existing design: it asks for your
+  taste inputs (products you like, ones it must not look like), proposes three
+  genuinely different directions, renders them as boards you can look at, and
+  you choose — a neutral look only if you pick it;
 - **Extract from reference images** you drop into `docs/design-refs/`;
 - **Ingest an existing design file** or brand book and map it onto the structure;
 - **Connect a design tool** via MCP — Figma, Figma Make, Claude Design, or
@@ -716,6 +725,12 @@ never assumes (detection tells it what's *possible*; only you say what's
 
 Every mode ends by playing back a proposed direction for your confirmation —
 extraction, ingestion, and research are approximations, never asserted as fact.
+`design.md` opens with the **Visual Language** (personality, signature elements,
+composition, what it must not look like), and every screen in the inventory
+carries a **Tier**: *signature* for the few screens that carry the first
+impression, *standard* for the rest. You confirm both. See
+[Pipeline paths by UX source mode](docs/pipeline-paths-by-mode.md) for how each
+mode moves through the pipeline.
 
 **What you get** — three outputs with a strict authority split:
 
@@ -1091,8 +1106,13 @@ Three principles govern it:
 
 - **Anchor** — right after ux-foundations, design 2–3 compositionally demanding
   screens to prove the design system *composes* before features build on it.
-  Recommended, not mandatory; the strength of the recommendation follows how your
-  `design.md` was sourced (its `design_provenance` block).
+  These composition anchors are recommended, not mandatory; the strength of the
+  recommendation follows how your `design.md` was sourced (its
+  `design_provenance` block). Anchor mode also runs the **signature pass**,
+  which isn't skippable: each signature screen is designed and shown to you for
+  a visual review — or you defer the reviews once and run unattended. An
+  approved screen's snapshot is saved to `docs/design-snapshots/`, and
+  everything downstream compares against that file.
 - **Per-feature** — the loop: after `detailed-design`, design that feature's SCR
   screens against its contracts.
 - **Re-verification** — after a `design.md` amendment, re-check the affected
@@ -1102,7 +1122,8 @@ Three principles govern it:
 
 - **`docs/design-manifest.json`** — the global, SCR-keyed screen registry: per
   screen its strategy, source locator, states coverage, contract bindings,
-  conformance result, and status. The single source downstream implementation
+  conformance result, status, tier, and — for signature screens — the visual
+  review and its snapshot. The single source downstream implementation
   reads.
 - **`docs/features/FEAT-NNN-<slug>/ui-design.md`** (per-feature) or
   **`docs/anchor-screens.md`** (anchor mode, opening with the *does the system
@@ -1180,7 +1201,8 @@ implementation:**
 6. **Convention conformance by construction** — test frameworks inherited from the
    scaffolded harness (never a new runner), UI built through the design system
    (tokens, never raw values), screens realized per their manifest strategy with a
-   bounded screenshot loop for code-native ones, boundary and lint rules run per
+   bounded screenshot loop against the approved snapshot (mandatory for signature
+   screens), boundary and lint rules run per
    task rather than at the end. New config variables go into the unit's config
    template with a local gitignored value, and deployment-affecting changes are
    flagged in the delivery summary.
@@ -1262,7 +1284,8 @@ Three principles govern it:
   (the audit log's entries inspected, not just a 200), cheap NFRs measured with
   environment caveats, infrastructure-needing NFRs recorded as *pending
   environment* (never silently skipped, never fake-verified locally), screens
-  spot-checked against the manifest.
+  spot-checked against the manifest, and signature screens compared with their
+  approved snapshot — a named reference, never an unanchored taste opinion.
 - A **verdict** — **accepted** / **rework** / **design defect** — written to
   `docs/features/FEAT-NNN-<slug>/acceptance-report.md` with the full
   source → criterion → test → observation chain. Rework routes back to
@@ -1326,8 +1349,9 @@ brand-new session recomputes the same spot; resuming is just re-running).
 - **Routes outcomes** — rework loops back through implementation and
   re-verification, **bounded at 2 rework cycles** before surfacing (an auditor and
   a builder disagreeing repeatedly is a design-quality signal, not something to
-  grind through); design defects, filed escalations, and blocked tasks pause and
-  surface toward the owning skill or you; plan completion closes the loop and
+  grind through); design defects, filed escalations, blocked tasks, and signature
+  screens still awaiting your review pause and surface toward the owning skill
+  or you (deferred reviews never pause); plan completion closes the loop and
   points at `initial-deployment` if the system was never deployed.
 - **Feature-cycle routing** — a change request ("add X") walks the amendment chain
   in order (requirements-engineering → architecture/UX impact →
@@ -1405,7 +1429,8 @@ matrix).
 - **RTM integrity** — rows match the SRS, column ownership respected, computed
   verification consistent with `(partial)` markers.
 - **Manifest and folder conventions** — locators resolve, entries match the screen
-  inventory, feature folder names match their FEAT IDs.
+  inventory, tiers agree, every signature screen has a recorded review and a
+  snapshot that exists, feature folder names match their FEAT IDs.
 - **Decision → realization conformance** — the architecture's named test
   frameworks and coverage stance are actually realized in CI and the repo.
 - **Value authority** — `tokens.json` and `design.md` agree.
