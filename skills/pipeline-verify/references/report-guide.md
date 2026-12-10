@@ -31,7 +31,9 @@ warnings**, or **N errors** — never softened.
   orchestrator announces is itself a finding.
 - **Counts**: features verified/total, Must FRs fully verified/total,
   screens designed/inventory, open escalations (from features' §8s and
-  ui-design escalation entries), open defects.
+  ui-design escalation entries), open defects, signature reviews
+  (approved / deferred / pending / changes-requested — the deferred list
+  matches what the orchestrator's plan-complete summary computes).
 
 ## docs/pipeline-verify-report.md
 
@@ -67,10 +69,12 @@ RTM rows/fields, SRS/UC definitions → **requirements-engineering** ·
 ADR citations, architecture Testing entry (including a coverage stance the
 repo can't satisfy) → **software-architecture** ·
 CI gate, harness realization, scaffold-notes drift → **project-scaffolding** ·
-inventory, SCR, design.md/tokens.json authority → **ux-foundations** ·
+inventory, SCR, Tier, design.md/tokens.json authority, direction
+provenance → **ux-foundations** ·
 plan touchpoints, FEAT set, Plan ref, coverage → **implementation-planning** ·
 technical-design/tasks structure, Design ref appends → **detailed-design** ·
-manifest, ui-design.md anchors, screen escalations → **ui-design** ·
+manifest (tier, visual_review, reference), ui-design.md anchors, screen
+escalations → **ui-design** ·
 task execution states, WIP hygiene → **feature-implementation** ·
 Test ref appends, report verdicts → **acceptance-verification** ·
 defect ledger → **sdlc-orchestrator**.

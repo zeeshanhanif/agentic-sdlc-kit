@@ -10,6 +10,13 @@ ID patterns (the namespaces): `FR-<AREA>-NNN`, `NFR-<CAT>-NNN`, `UC-NNN`,
 where the architecture minted them). Extraction is regex over all pipeline
 documents; keep the extraction counts for the report.
 
+**Visual-quality checks gate per document, not per project** — a project
+often has a v2 manifest beside a design.md from before 2.1.0. Run the
+manifest's tier/review checks only on a manifest with `"version": 2`; the
+direction checks only when design.md's `design_provenance` carries
+`direction_review`; the mapping-table check only when the table exists.
+Each gate that's closed is reported as skipped.
+
 ## 1. Resolution (every citation lands)
 
 For every cited ID anywhere: it exists in its defining document. Diff
@@ -17,6 +24,11 @@ cited-set minus defined-set per namespace; every element of the difference
 is an **error**, reported with its citing location(s). Also **namespace
 sanity**: an ID cited in an impossible place (a DEF in the SRS, a FEAT in
 use-cases) is a **warning** — legal-looking, structurally suspicious.
+
+Direction references (when `direction_review` is present): each local path
+in `design_provenance.references` exists (missing: **warning**); URLs are
+**info** (unverifiable offline, like tool locators); `direction_review:
+"visual"` with an empty or absent `references`: **warning**.
 
 ## 2. Tombstone discipline
 
@@ -79,6 +91,14 @@ current-status entries only. Violations: **error**.
 - **Folder conventions**: every `docs/features/FEAT-*` folder's ID exists in
   the plan; slug mismatch with the plan's feature name: **warning** (rename
   drift); folders for tombstoned FEATs: **warning**.
+- **Tiers and visual reviews** (v2 manifest): every entry has `tier`
+  (missing: **error**); manifest `tier` ≠ the inventory's Tier: **warning**
+  (an amendment awaits ui-design re-verification) — an inventory without a
+  Tier column counts as all `standard`. A signature entry with no
+  `visual_review`: **error**. An `approved` entry whose `reference` doesn't
+  resolve: **error**; `reference: null` with the reason in
+  `visual_review.note`: **warning**. `deferred` reviews: **info**, listed as
+  the deferred-review list.
 - tasks.md structural sanity: final task is verification; an E2E task exists
   when the feature's UCs intersect the architecture's critical flows
   (**warning** when absent — the obligation may predate the feature's
@@ -114,6 +134,10 @@ repo didn't.
   design.md): **warning** — Part A is contracted to summarize and link.
 - Optional deeper checks when trivially scriptable: claimed contrast pairs
   in design.md §5 recomputed from the token values (mismatch: **warning**).
+- When `direction_review` is present: design.md has a Visual Language
+  section or a Known Gap entry for it — neither: **warning**.
+- Every kit token named in design.md's framework mapping table exists in
+  tokens.json (missing: **warning**). No table, nothing to check.
 
 ## 8. Defect ledger (when present)
 
