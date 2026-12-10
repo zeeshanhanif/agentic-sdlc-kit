@@ -94,9 +94,25 @@ setting, a tunable) handles it **in the same task**, three steps:
   - Nothing can render → record "visual comparison not performed" in the
     task's commit message and the delivery summary. Never claim a match
     nobody saw.
-- **Tokens, never raw values.** design.md's Do/Don'ts are binding. A needed
-  value with no token is a design-system gap → escalation path, not a
-  hard-coded hex.
+- **Build from the system's component layer, tokens never raw values.**
+  The layer is design.md's components plus, when a framework is mandated,
+  any component in its catalogue, themed through design.md's framework
+  mapping table. design.md's Do/Don'ts are binding.
+  - An outside component (a marketplace component, a copied block, another
+    package) may **realize what the spec already describes** — never add a
+    visual element the spec lacks. Restyle it fully to tokens within the
+    task. For complex behaviour (dialogs, menus, date pickers) prefer an
+    unstyled behaviour library, one the project already has first; a new
+    dependency is recorded like any other deviation.
+  - Record each outside component as a design-system candidate: a
+    `Design-candidate: <component>, <where used>, restyled from <source>`
+    line in the task's commit message, plus the delivery summary. A later
+    ux-foundations amendment finds them with
+    `git log --grep '^Design-candidate:'`.
+  - This is the small-and-design-consistent path; it doesn't pause the
+    loop. **Escalate only for a new design decision**: a value with no
+    token, a colour role or pattern the system lacks, or a change to an
+    approved signature screen's layout — never a hard-coded hex.
 - State supplements in the manifest (empty/loading/error specs) are part of
   the screen — not optional polish.
 
