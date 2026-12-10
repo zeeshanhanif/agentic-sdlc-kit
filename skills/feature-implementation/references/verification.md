@@ -47,6 +47,9 @@ green here fails louder there.
 - UI: screens match their manifest sources; **no raw values where tokens
   exist** (grep the feature's UI diff for hex/px literals that design.md
   tokenizes); state supplements implemented.
+- **Signature screens** went through the screenshot loop against their
+  `reference` snapshot — or "visual comparison not performed" is recorded
+  in the commit message and the delivery summary.
 - **New configuration variables** this feature introduced are in their unit's
   template (placeholder only, correctly marked) and named in the delivery
   summary as deployment-affecting.
