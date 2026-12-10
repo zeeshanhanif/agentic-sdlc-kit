@@ -129,9 +129,9 @@ before its system was built (visual-direction guide §3).
   Prefer this over screenshots of the same product.
 - **Mandated component framework** ("we use Material / Ant / shadcn") → not a
   mode; one elicitation question in any mode. The framework constrains the
-  component layer (inventory maps to its components; tokens become its theme
-  variables); record it in design.md so agents build with the framework, not
-  around it.
+  component layer (inventory maps to its components; its theme variables map
+  to token roles via design.md's framework mapping table); record it in
+  design.md so agents build with the framework, not around it.
 
 ## Multi-source situations
 
