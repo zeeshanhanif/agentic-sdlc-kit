@@ -66,6 +66,8 @@ Stop conditions and their routing — read `references/routing-guide.md`:
   bounded number of rework rounds before surfacing.)
 - **Design-defect verdict / filed escalation** → pause; surface toward the
   owning amendment path (these are interactive by design).
+- **Signature review pending or changes-requested** → pause before
+  building that feature; `deferred` never pauses.
 - **Blocked task (WIP after exhausted attempts)** → pause; surface the
   failure note; on repeated blocking, relay the meta-signal (the feature
   likely needs redesign).
@@ -110,8 +112,8 @@ plan. The RTM and artifacts remain the truth — this is a reading of them.
 ## Inputs
 
 The plan (sequence), the feature folders (stage detection), acceptance
-reports (verdicts), the RTM (maintenance routing lookups), the defect ledger
-(if present). All read-only for this skill except `docs/defects.md`, which
+reports (verdicts), the RTM (maintenance routing lookups), the design
+manifest (signature reviews), the defect ledger (if present). All read-only for this skill except `docs/defects.md`, which
 it owns.
 
 ## Scope boundaries
