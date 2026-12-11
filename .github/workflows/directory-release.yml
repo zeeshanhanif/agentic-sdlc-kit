@@ -1,0 +1,27 @@
+# Rebuilds the directory-release branch (what the Claude directory reads) from
+# each release tag. All logic lives in release/sync.sh; see CLAUDE.md §2.
+name: Directory release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: directory-release
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Build and push directory-release
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          release/sync.sh "$GITHUB_REF_NAME"

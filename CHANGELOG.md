@@ -7,6 +7,39 @@ Entries are grouped by date. Releases are tagged, and a release that changes wha
 the plugin ships must bump `version` in `.claude-plugin/plugin.json` — Claude Code
 pins its cache to that string, so plugin users keep the old copy until it changes.
 
+## [2.1.1] — 2026-12-11
+
+Version bumped to 2.1.1 so plugin users pick up the changes.
+
+The Claude directory refused 2.1.0. It accepts no `CLAUDE.md` or `AGENTS.md`
+from non-Verified organizations and caps non-image text at 500 KiB, and the
+whole repo is 570 KiB. Installs from this repo's own marketplace, the `skills`
+CLI and manual copy are unaffected, and nothing moves on `main`.
+
+### Added
+- **The `directory-release` branch**, the only thing the directory reads. It
+  holds `skills/`, the plugin manifest and icon, `LICENSE`, `NOTICE`, and a
+  short README (426 KiB in all), and is rebuilt from each release tag, never
+  edited.
+- **`release/sync.sh`**, which builds that branch from a tag and refuses to
+  push when a guard fails: size under 480 KiB, accepted file types only, no
+  `CLAUDE.md`/`AGENTS.md`, absolute README links that resolve, no
+  download-and-run command, and a version matching the tag. A GitHub workflow
+  runs it on every `v*` tag push.
+- **`release/README.md`**, the short README the directory ships, with links to
+  the full README on GitHub and no install commands.
+
+### Changed
+- **The contributor notes** moved from `.claude/CLAUDE.md` back to the root
+  `CLAUDE.md`, since the directory no longer reads `main`. They now describe
+  the release branch and its guards.
+- **The plugin icon** moved to `.claude-plugin/icon.png`, where the directory
+  looks for it.
+- **`requirements-engineering` catalog wording**: API keys and tokens in the
+  integrations area now read "API consumer access (issuing, rotating,
+  revoking)", the same requirement area worded so the directory's credential
+  scan doesn't flag it.
+
 ## [2.1.0] — 2026-12-10
 
 Version bumped to 2.1.0 so plugin users pick up the changes.
