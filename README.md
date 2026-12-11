@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/logo.png" alt="Agentic SDLC Kit" width="120">
+<img src=".claude-plugin/icon.png" alt="Agentic SDLC Kit" width="120">
 
 # Agentic SDLC Kit
 
@@ -1550,8 +1550,11 @@ sanity-check a change:
   ownership, and the testing/config chains are real couplings; changing one end
   means changing the other.
 - Update this README and `CHANGELOG.md` alongside the change.
+- To release: bump `version` in `.claude-plugin/plugin.json`, merge, then push
+  the `vX.Y.Z` tag. A workflow rebuilds the `directory-release` branch, which is
+  what the Claude directory reads.
 
-See [`.claude/CLAUDE.md`](./.claude/CLAUDE.md) for the full set of invariants a
+See [`CLAUDE.md`](./CLAUDE.md) for the full set of invariants a
 contributor (human or agent) needs to respect. Non-Claude coding agents reach it
 through the root [`AGENTS.md`](./AGENTS.md) pointer.
 

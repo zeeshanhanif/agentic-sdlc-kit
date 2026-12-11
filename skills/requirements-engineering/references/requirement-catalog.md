@@ -68,8 +68,8 @@ Import (formats, validation, error reporting, mapping); export; bulk operations;
 templates; background processing for large jobs.
 
 ### Integrations & APIs
-Third-party integrations; outbound webhooks; public/partner API; API keys/tokens;
-rate limits; API versioning.
+Third-party integrations; outbound webhooks; public/partner API; API consumer
+access (issuing, rotating, revoking); rate limits; API versioning.
 
 ### Administration / back-office
 Admin console; user management; content/config management; feature flags;

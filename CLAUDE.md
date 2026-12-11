@@ -27,19 +27,26 @@ Consequences for how you work here:
 ## 2. Layout and install-path invariants
 
 ```text
-AGENTS.md               # pointer only: sends non-Claude agents to .claude/CLAUDE.md
-.claude/
-└── CLAUDE.md           # these notes (the single source of agent instructions)
+AGENTS.md               # pointer only: sends non-Claude agents to CLAUDE.md
+CLAUDE.md               # these notes (the single source of agent instructions)
 .claude-plugin/
 ├── plugin.json         # Claude Code plugin manifest (owns `version`)
+├── icon.png            # the plugin icon (the directory reads it from here)
 └── marketplace.json    # the `zeeshanhanif` marketplace, one entry, source "./"
+.github/workflows/
+└── directory-release.yml  # on a `v*` tag push, runs release/sync.sh
+release/
+├── README.md           # the short README the directory ships (absolute links only)
+└── sync.sh             # builds the `directory-release` branch from a tag, with guards
 skills/<skill-name>/
 ├── SKILL.md            # required: frontmatter + the workflow
 └── references/         # optional: guides SKILL.md tells the agent to read on demand
 ```
 
-The repo ships through **three** paths at once — the `skills` CLI, the Claude Code
-plugin, and manual copy. An edit that serves one must not break the others.
+The repo ships through **four** paths at once — the `skills` CLI, the Claude Code
+plugin from this repo's own marketplace, the Claude directory (from the
+`directory-release` branch), and manual copy. An edit that serves one must not
+break the others.
 
 Load-bearing and easy to break:
 
@@ -58,10 +65,12 @@ Load-bearing and easy to break:
   `.claude/skills/<name>/SKILL.md` (project). One level too deep silently fails.
 - Renaming a skill directory or its frontmatter `name` changes the install command
   → update README's Install section and every example in lockstep.
-- **These notes live at `.claude/CLAUDE.md`, never the repo root.** The repo root
-  is the plugin root, where a `CLAUDE.md` isn't loaded for installers and draws a
-  plugin-directory warning. Root `AGENTS.md` stays a one-line pointer here for
-  non-Claude agents — put substance in this file only, so the two never diverge.
+- **These notes live at the root `CLAUDE.md`.** Plugin installers never load a
+  plugin's `CLAUDE.md`, and the directory never sees this one: it reads only
+  `directory-release`, whose sync refuses any `CLAUDE.md` or `AGENTS.md`. If the
+  directory ever tracks `main` again, both have to leave the payload (see 2.1.1).
+  Root `AGENTS.md` stays a one-line pointer here for non-Claude agents — put
+  substance in this file only, so the two never diverge.
 
 Plugin-specific, all verified against the live docs:
 
@@ -77,19 +86,40 @@ Plugin-specific, all verified against the live docs:
   ship changes without a bump and existing plugin users keep the stale copy. If the
   marketplace entry also sets `version`, `plugin.json` wins *without warning*, so a
   forgotten manifest version masks the marketplace value. `claude plugin tag` exists
-  to tag a release and check the two agree.
+  to tag a release and check the two agree. Pushing the `v*` tag is also what
+  updates the directory (see below), and its sync refuses a tag that doesn't
+  match `version`.
 - **Skills must keep referring to each other by bare name** ("re-invoke
   feature-implementation", "route to detailed-design's amendment path") and **never
   by a slash form.** `/detailed-design` is wrong for plugin users (they have
   `/agentic-sdlc-kit:detailed-design`); a bare name is correct for everyone. This
   currently holds across every file under `skills/` — keep it that way.
-- The plugin payload is the **whole repo** (`source: "./"`), so anything committed
-  at the root ships to every plugin user.
-- **The plugin directory accepts only Markdown, text, JSON, YAML and
-  PNG/JPEG/GIF/WebP/ICO files** from non-Verified organizations; any other file
-  type anywhere in the repo gets the release refused (see 2.0.7). The HTML
-  direction boards and snapshot mocks the skills describe are written into the
-  *user's* project — never commit one here.
+- The marketplace payload is the **whole repo** (`source: "./"`), so anything
+  committed at the root ships to every user who installs from this marketplace.
+
+The Claude directory ships from `directory-release`, never from `main`:
+
+- **Why a separate branch.** From non-Verified organizations the directory refuses
+  any file that isn't Markdown, text, JSON, YAML or a PNG/JPEG/GIF/WebP/ICO image,
+  any `CLAUDE.md` or `AGENTS.md`, and more than 500 KiB of non-image text. `main`
+  breaks the last two, which is why 2.1.0 was refused. The HTML direction boards
+  and snapshot mocks the skills describe are written into the *user's* project —
+  never commit one here.
+- **`directory-release` is built, never edited.** `release/sync.sh <tag>` copies a
+  fixed list — `skills/`, `.claude-plugin/plugin.json`, `.claude-plugin/icon.png`,
+  `LICENSE`, `NOTICE`, and `release/README.md` as `README.md` — runs the guards,
+  and commits `Sync from <tag>`; the workflow runs it on every `v*` tag push. A
+  hand-made commit on the branch stops the next sync. Shipping another file means
+  adding it to the script's list.
+- **The guards:** non-image text under 480 KiB (426 KiB at 2.1.1, so growth in
+  `skills/` spends the margin), accepted types only, no `CLAUDE.md`/`AGENTS.md`,
+  no hidden paths, every short-README link absolute and resolving to a file and
+  heading at the tag, no download-and-run command in it, and `plugin.json`'s
+  version equal to the tag. Run `release/sync.sh <ref> --dry-run` before a release
+  that grows the skills.
+- **`release/README.md` is reviewed content, kept in step by hand.** Update it
+  when a skill is added, renamed or changes purpose. A renamed README heading it
+  links to fails the anchor guard at the next sync.
 
 ## 3. The twelve skills at a glance
 
@@ -622,7 +652,7 @@ Only what must not break. Full behaviour lives in each `SKILL.md`.
 
 ## 7. Validating a change
 
-There is nothing to build or run. Check:
+There is nothing to build. Check:
 
 ```bash
 # 1. frontmatter name matches the directory name
@@ -635,7 +665,10 @@ done
 grep -rhoE 'references/[a-z-]+\.md' skills/*/SKILL.md | sort -u
 
 # 3. no stale skill/artifact names after a rename
-grep -rn '<old-name>' skills/ README.md .claude/CLAUDE.md CHANGELOG.md
+grep -rn '<old-name>' skills/ release/ README.md CLAUDE.md CHANGELOG.md
+
+# 4. the directory payload still passes its guards (reads the committed tree)
+release/sync.sh HEAD --dry-run
 ```
 
 Then render any new Mermaid (GitHub preview or a Mermaid live editor), and re-read
