@@ -25,10 +25,11 @@ make confident decisions.
 These define the single design language that spans every surface.
 
 - **Brand and visual direction.** Is there an existing brand — logo, colors,
-  typography, guidelines? If yes, you're codifying it, not inventing it. If no,
-  what feeling should the product convey (e.g., trustworthy and calm, bold and
-  energetic, minimal and precise)? One or two adjectives is enough to anchor
-  tokens later.
+  typography, guidelines? If yes, you're codifying it, not inventing it. If no
+  (research mode), ask for the taste inputs instead: references the user
+  admires, anti-references, competitors to stand apart from, and a one-line
+  differentiation statement (see `visual-direction-guide.md` §1). These, not
+  adjectives, drive the directions the user will choose between.
 - **Voice and tone.** How should the product talk to users — formal, plain,
   friendly, technical? Does it differ by surface (an admin tool can be terser
   than a consumer site)?
@@ -42,9 +43,13 @@ These define the single design language that spans every surface.
   yes, it constrains layout, typography, and component design across all
   surfaces.
 
-If the user has none of this thought through, offer sensible defaults they can
-accept in a word — a neutral, accessible token set at WCAG AA — and move on. The
-core can be refined; don't block on perfect brand answers.
+If the user has none of this thought through, "none" is a fine answer to each
+taste input — the direction exploration still works from the SRS. If they want
+to move fast or prefer a plain look, they may **explicitly choose** the neutral
+direction (an accessible, systematic token set at the SRS bar); for
+internal-tool surfaces, offer it up front. Never apply it without that choice,
+and record it as `direction_review: neutral-chosen`. The core can be refined;
+don't block on perfect brand answers.
 
 ## Per-surface round (ask once per surface)
 

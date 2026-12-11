@@ -100,10 +100,10 @@ Three files, with a strict **authority split**:
 3. **Always ask the mode question** — even when nothing is found, and even when
    exactly one source is found. Report what was detected, then offer the full
    menu with detected sources as named concrete options:
-   - **Research** — no design source; research and propose a direction
-     (comparable products, current conventions, the SRS's audience) before
-     tokenizing. Degrade gracefully to expertise-based proposal without web
-     access.
+   - **Research** — no design source; research, explore three directions
+     visually, and let the user choose (comparable products, the user's
+     references, the SRS's audience) before tokenizing. Degrade gracefully to
+     expertise-based directions without web access.
    - **Extract from images** — reference images from `docs/design-refs/` (if
      detected) or paths/attachments the user supplies; if the mode is chosen
      and no images are available, ask for them — never hunt the wider project.
@@ -137,7 +137,9 @@ questions, state inferences, offer one-word defaults.
 
 Read `references/source-modes.md` and run the chosen mode's acquisition
 protocol. For connected tools, `references/design-tool-integrations.md` has
-per-tool guidance with a generic fallback. Every mode ends the same way: a
+per-tool guidance with a generic fallback. Research mode, and sources that
+leave the visual language undefined, read `references/visual-direction-guide.md`.
+Every mode ends the same way: a
 **proposed design direction played back for confirmation** (extraction is
 approximation; ingestion has conflicts to surface; research is a proposal).
 Never assert — confirm.
@@ -154,7 +156,8 @@ Read `references/surface-profile-guide.md`. Per surface: assign the surface code
 (confirm with the user), then users and jobs (from SRS user classes), IA and
 navigation, key flows (cite UC IDs where flows realize use cases), the screen
 inventory with **stable `SCR-<CODE>-<NNN>` IDs per screen** (same
-never-renumber rules as requirement IDs — downstream slices reference them),
+never-renumber rules as requirement IDs — downstream slices reference them)
+and a **Tier** per screen (you propose, the user confirms),
 surface-specific components, token overrides.
 
 ### Phase 6 — Reconcile across surfaces
@@ -184,7 +187,9 @@ to implementation-planning.
 
 Does **not** produce pixel-perfect per-feature screens (per-slice detailed
 design, downstream) or frontend component code (build). System and structure
-only — which is exactly what lets one core span web and native surfaces.
+only — which is exactly what lets one core span web and native surfaces. The
+one exception is direction boards: disposable studies for choosing the visual
+language, never screen designs or an authority.
 
 ## What good looks like
 
@@ -194,6 +199,8 @@ only — which is exactly what lets one core span web and native surfaces.
   — the inventory is the reference downstream slices and ui-design cite.
 - The mode question was asked explicitly; the chosen source's provenance and
   known gaps are recorded in design.md.
+- The direction was chosen from rendered options, or the provenance records
+  why not.
 - design.md is agent-ready: concrete values, states, usage rules — no vagueness.
 - tokens.json, design.md's CSS block, and ux-foundations.md never disagree,
   because value authority lives in tokens.json/design.md alone.

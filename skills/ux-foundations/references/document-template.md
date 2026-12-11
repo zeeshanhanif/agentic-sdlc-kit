@@ -33,8 +33,8 @@ direction and links to design.md — it does not restate token values or compone
 specs.** Keeping value authority in one file is what prevents drift.
 
 ### A1. Brand and visual direction  *[essential]*
-The visual personality in a few lines, the design-source provenance, and a link
-to design.md §1.
+The visual personality in a few lines, the design-source provenance and how the
+direction was chosen, and a link to design.md §1.
 
 ### A2. Voice and tone  *[essential]*
 The product's voice and how tone flexes by context (full microcopy rules:
@@ -67,7 +67,8 @@ One subsection per surface. Repeat B for each.
   UC IDs they realize** when use-cases.md exists (e.g., "Checkout flow
   [UC-011]").
 - **Screen / page inventory** — the catalogue of screens, **each with a stable
-  `SCR-<CODE>-<NNN>` ID**, purpose, and key states. *(The handoff to
+  `SCR-<CODE>-<NNN>` ID**, purpose, tier (signature / standard, with the
+  reason for each signature screen), and key states. *(The handoff to
   implementation planning; the per-slice ui-design step is told which screens
   to design by these IDs.)*
 - **Surface-specific components** — what this surface adds beyond the core.

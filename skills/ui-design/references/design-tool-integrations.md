@@ -45,7 +45,13 @@ tool; Strategy C carries the project).
   confirmation and conformance spot-checks, not as the primary source.
 - **Generating**: compose the brief from authority (design.md sections,
   tokens, the screen's inventory entry, contract shapes); bounded retry on
-  non-conformance; persistent failure → Strategy C for that screen.
+  non-conformance; persistent failure → Strategy C for that screen. Check the
+  push date first (strategy-guide.md, Strategy B).
+- **Snapshots** (approved signature screens): capture the screen as a PNG
+  through the tool's own capture capability and save it to
+  `docs/design-snapshots/` — downstream compares against this file, never the
+  tool. A tool that can't capture: ask the user for an exported image, or set
+  `reference: null` with the reason.
 - **Locators**: whatever the tool's stable reference is (URL, node ID,
   artifact ref) — verified resolvable before the manifest entry is written.
 
@@ -68,8 +74,12 @@ state on first use. Strategy A: list projects, list a project's files, read one
 rather than regenerated. Strategy B: drive with design.md + tokens.json + the
 screen brief; capture the artifact locator it yields. It is design-system
 aware — prefer conforming to an existing system there over restating tokens in
-every brief. On first use, list its exposed tools and note them in the project
-docs as the working contract.
+every brief. For a signature screen, generate one design — or 2–3 layout
+options when the strategy guide calls for them — inside the project's system,
+and register the chosen one. The tool doesn't check its own output, so the
+conformance check stays mandatory; conformance compares against tokens, while
+the visual review is the user's call — never merge the two. On first use, list
+its exposed tools and note them in the project docs as the working contract.
 
 ## Figma Make
 
@@ -84,7 +94,11 @@ metadata, no screenshot.
 - **Strategy B does not.** No write tool accepts a `/make/` file, and new-file
   creation offers no Make type — you cannot generate *into* Make. Generate into
   a Figma **design** file instead, or fall to Strategy C for that screen. Say
-  which; don't let a screen silently go unbuilt.
+  which; don't let a screen silently go unbuilt. A missing signature screen
+  takes the code-native path with a rendered review.
+- **No snapshot through the connection** — screenshot capture rejects Make
+  files. For a registered signature screen, ask the user for an exported
+  image, or record `reference: null` with that reason.
 
 Outputs carry an implicit system, so conformance-check firmly against
 design.md — there are no published variables to check against.

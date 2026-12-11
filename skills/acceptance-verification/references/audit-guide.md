@@ -109,6 +109,23 @@ Tests verify what tests can see. Verify the rest by observation:
   covered actually render (empty/loading/error), conformance claims hold on
   inspection (tokens, not raw values, in the rendered result), locators still
   resolve.
+- **Signature screens**: render through the project's E2E framework (the
+  harness's own commands) and compare with the manifest entry's `reference`
+  snapshot. A match means the same structure and hierarchy — layout regions
+  and arrangement, what leads, grouping, primary-action placement, the
+  signature element present — plus token values; text, real data and
+  pixel-level difference don't count. Compare at the snapshot's viewport;
+  other breakpoints against the spec's responsive notes. A visible
+  divergence with no recorded deviation or escalation is a rework finding.
+  - **Evidence rule:** a comparison against a named reference (the snapshot,
+    the approved review) is evidence. An unanchored taste opinion ("this
+    looks generic") is not — builder and auditor are the same kind of model,
+    with the same biases.
+  - `visual_review: deferred` → note "visual review deferred" in the report
+    and compare against the spec and design.md.
+  - Nothing can render → record "visual comparison not performed" in direct
+    verification. It is handled like a pending-environment item: listed,
+    not blocking by default, flagged prominently.
 - **Contracts**: request/response/error shapes as implemented match
   technical-design §3 — divergences either carry a recorded
   deviation/escalation from implementation (fine) or are findings (not fine).

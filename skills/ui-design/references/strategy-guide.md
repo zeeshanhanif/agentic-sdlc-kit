@@ -29,10 +29,13 @@ covered, manifest entry written.
    (generate)**. The policy is asked once on the first run that needs it —
    "when a screen isn't in your design source: spec it for code (default) or
    generate it?" — written into the manifest header, applied thereafter,
-   overridable per screen on request.
+   overridable per screen on request. **The policy covers standard screens.**
+   A signature screen without an approval goes through the signature pass
+   (below) instead.
 
-Why code-native is the default fallback: generation is the flakiest path
-(preview-grade tooling, conformance-checking overhead), and screens nobody
+Why code-native is the default fallback for the long tail (standard
+screens): generation is the flakiest path (preview-grade tooling,
+conformance-checking overhead), and screens nobody
 hand-designed are usually the long tail — forms, settings, empty states —
 which design.md + the component layer renders well straight from code. Users
 whose design file must remain the complete source of truth flip the policy to
@@ -61,9 +64,12 @@ checks, fills, and registers**:
 A generation-capable design tool produces the screen from the system:
 
 1. Compose the generation input from authority: the relevant design.md
-   sections (tokens, components, layout rules), the screen's inventory entry
-   (purpose, states), and — per-feature mode — the contract shapes it
-   displays.
+   sections (Visual Language, tokens, components, layout rules), the screen's
+   inventory entry (purpose, tier, states), and — per-feature mode — the
+   contract shapes it displays. Prefer generating against the project's system
+   loaded in the tool; before generating, compare `policy.system_push` with
+   design.md's "Last updated" date and push first only if the tool's copy is
+   stale (the push rules live in ux-foundations' design-tool-integrations.md).
 2. Generate; then run the **same conformance check as Strategy A** — generated
    output gets zero trust advantage; a generated off-system color is corrected
    or escalated exactly like a fetched one. This is what stops generation from
@@ -85,10 +91,51 @@ No tool involvement; the screen is specified precisely enough to build:
    the screen has specifics beyond the system rules.
 2. Register: `strategy: code-native`, source = the spec's path+section,
    states, bindings.
-3. Realization happens during feature implementation. Recommend (not
-   require) a **screenshot loop** at build time: render, screenshot, compare
-   against the spec and design.md, iterate — the code-native analog of
-   design review.
+3. Realization happens during feature implementation, with a **screenshot
+   loop** at build time: render, screenshot, compare against the reference
+   snapshot (if any), the spec and design.md, iterate — the code-native analog
+   of design review. Mandatory for signature screens, recommended for the
+   rest.
+
+## The signature pass (signature screens, before the loop)
+
+Signature screens (the inventory's Tier) get a human visual review before
+features build on them. The pass runs in anchor mode, right after
+ux-foundations. If it never ran, per-feature mode runs it for the screens it
+meets — which is a pause for the user's review.
+
+1. **Ask once:** "Review the signature screens now, or defer the reviews and
+   run unattended?" Record the answer as `policy.visual_review_mode`. Under
+   `defer`, record each unapproved signature screen `visual_review: deferred`
+   and move on — never pause for it.
+2. **Registered screens** (found in the user's tool): confirm all signature
+   matches in one batch. That confirmation is the approval (`by: "source"`).
+   Screens generated earlier are `generated`, not registered — they still need
+   a review.
+3. **Everything else — choose the strategy per screen and announce it:**
+   generate when a generation-capable tool is connected, otherwise code-native
+   with a rendered review. The user may override. If they expect generation and
+   no tool is connected, say so — never downgrade silently.
+4. **Rendering before the loop:** no app exists yet, so render a code-native
+   signature screen as a standalone HTML mock built on design.md's CSS token
+   block, with representative placeholder content (labelled as such). The mock
+   is what the user reviews.
+5. **One design by default.** Offer 2–3 options only when the user asks or the
+   review comes back `changes-requested`. Options vary layout and hierarchy
+   only — structure, what leads, grouping, where the primary action sits —
+   inside design.md. An option that changes colours, type, or signature
+   elements changes the direction: file an escalation toward ux-foundations'
+   amendment path instead.
+6. **A screen already drawn on a direction board** starts from the chosen
+   board (registered if it lives in a tool). The direction step judged the
+   visual language, not this screen's layout — it still gets its own review.
+7. **Self-check before showing:** a layout that only reflects the tool's or
+   your own default is revised before it goes to review.
+8. **Record the review** in the manifest (`visual_review`), and on approval
+   save the snapshot to `docs/design-snapshots/` and set `reference` — a PNG,
+   or the standalone mock itself. When no snapshot can be made (a tool that
+   can't capture, no rendering capability), set `reference: null` with the
+   reason in `visual_review.note`; never claim a snapshot nobody saw.
 
 ## Conform-or-escalate (the authority rule, all strategies)
 
@@ -113,10 +160,17 @@ vocabulary lacks — escalate.
 
 Anchor screens pick the **hardest compositions**, not the easiest — a dense
 data screen, a primary-flow screen — because the mode's purpose is
-falsification: does the system compose into real screens? No contracts exist
-yet, so bindings are empty and content uses representative placeholder shapes.
-The deliverable's core is the **verdict**: composes cleanly / composes with
-these amendments (filed) / doesn't compose (back to ux-foundations before
-features proceed). Anchor entries carry `feature: anchor` and are first-class
-manifest citizens — later features will find and reuse them via the Phase 2
-manifest lookup.
+falsification: does the system compose into real screens? The anchor set also
+includes **every signature screen without an approval** (the signature pass,
+above). Composition anchors may be skipped when the provenance says so (tool-
+sourced, framework-constrained); the signature pass may not — it depends only
+on whether unapproved signature screens exist. No contracts exist yet, so
+bindings are empty and content uses representative placeholder shapes.
+The deliverable's core is the **verdict**, which answers two questions:
+does the system compose — cleanly / with these amendments (filed) / doesn't
+compose (back to ux-foundations before features proceed) — and does it meet
+design.md's Visual Language and differentiation statement? The second needs
+the user's recorded sign-off; a "no" is filed toward ux-foundations'
+amendment path exactly like a composition failure. Anchor entries carry
+`feature: anchor` and are first-class manifest citizens — later features
+will find and reuse them via the Phase 2 manifest lookup.

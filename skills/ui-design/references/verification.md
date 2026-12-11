@@ -32,6 +32,17 @@ layer of the pipeline's verification approach.)
 - Escalation-pending screens carry `status: escalation-pending`, and the
   delivery summary names them.
 
+## 3a. Tiers and visual reviews
+
+- The manifest is version 2, and every in-scope entry has `tier`, matching
+  the inventory's Tier column (no column = `standard`).
+- Every signature entry has a `visual_review`: `approved`, `deferred`, or
+  `pending` / `changes-requested` with the open item named in the delivery
+  summary. Nothing reads as approved that the user didn't approve.
+- Every approved signature entry has a `reference` that resolves in
+  `docs/design-snapshots/` — or `null` with the reason in
+  `visual_review.note`.
+
 ## 4. Contract bindings (per-feature mode)
 
 - Every binding cites an endpoint that exists in this feature's
@@ -44,8 +55,10 @@ layer of the pipeline's verification approach.)
 ## 5. Documents and write-backs
 
 - Per-feature: `ui-design.md` exists in the feature folder with a section per
-  screen; anchor: `anchor-screens.md` exists **with the composition verdict**
-  (composes / composes-with-amendments / doesn't — never omitted).
+  screen; anchor: `anchor-screens.md` exists **with both verdict answers** —
+  composition (composes / composes-with-amendments / doesn't) and the visual
+  bar (meets, with the recorded sign-off / below, with the escalation filed).
+  Neither is ever omitted.
 - RTM Design ref appended (when rtm.md exists) for the FRs whose screens this
   run designed — append-only, Design ref only.
 - Manifest is valid JSON, sorted keys, policy header present (if any fallback

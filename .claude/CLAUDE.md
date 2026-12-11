@@ -82,9 +82,14 @@ Plugin-specific, all verified against the live docs:
   feature-implementation", "route to detailed-design's amendment path") and **never
   by a slash form.** `/detailed-design` is wrong for plugin users (they have
   `/agentic-sdlc-kit:detailed-design`); a bare name is correct for everyone. This
-  currently holds across all 61 files — keep it that way.
+  currently holds across every file under `skills/` — keep it that way.
 - The plugin payload is the **whole repo** (`source: "./"`), so anything committed
   at the root ships to every plugin user.
+- **The plugin directory accepts only Markdown, text, JSON, YAML and
+  PNG/JPEG/GIF/WebP/ICO files** from non-Verified organizations; any other file
+  type anywhere in the repo gets the release refused (see 2.0.7). The HTML
+  direction boards and snapshot mocks the skills describe are written into the
+  *user's* project — never commit one here.
 
 ## 3. The twelve skills at a glance
 
@@ -101,15 +106,15 @@ prerequisite (see §5).
 | :- | :--- | :--- | :--- | :--- | :--- |
 | 1 | `requirements-engineering` | you | `srs.md`, `use-cases.md`, `rtm.md` | rows + requirement cols | `.requirements-progress.md` |
 | 2 | `software-architecture` | srs, use-cases | `architecture.md` | **Design ref** (ADRs) | — |
-| 3 | `ux-foundations` | srs, architecture, use-cases | `ux-foundations.md`, `design.md`, `tokens.json` | — | — |
+| 3 | `ux-foundations` | srs, architecture, use-cases | `ux-foundations.md`, `design.md`, `tokens.json` (+ `design-directions/` boards in research mode) | — | — |
 | 4 | `implementation-planning` | srs, use-cases, architecture, ux | `implementation-plan.md` | **Plan ref** | — |
 | 5 | `project-scaffolding` | architecture, plan, ux trio, srs (light) | **the repo**, `scaffold-notes.md` | none | `.scaffold-progress.md` |
 | 6 | `initial-deployment` | architecture, repo deploy artifacts, scaffold-notes | **live system**, `deployment-notes.md` | none | `.deployment-progress.md` |
 | 7 | `detailed-design` | plan, srs, use-cases, architecture, **codebase** | `features/FEAT-*/technical-design.md`, `tasks.md` | **Design ref** (append) | — |
-| 8 | `ui-design` | that feature's technical-design, design.md, tokens, ux inventory | `design-manifest.json`, `features/FEAT-*/ui-design.md`, `anchor-screens.md` | **Design ref** (append) | — |
+| 8 | `ui-design` | that feature's technical-design, design.md, tokens, ux inventory | `design-manifest.json`, `features/FEAT-*/ui-design.md`, `anchor-screens.md`, `design-snapshots/` | **Design ref** (append) | — |
 | 9 | `feature-implementation` | `tasks.md` + both design halves + manifest | code, tests, commits | none | `tasks.md` checkboxes |
 | 10 | `acceptance-verification` | authoritative docs + repo | `features/FEAT-*/acceptance-report.md` | **Test ref** (on acceptance) | — |
-| 11 | `sdlc-orchestrator` | the plan + every feature folder under `docs/` | `defects.md` only | none | none (computes) |
+| 11 | `sdlc-orchestrator` | the plan + every feature folder under `docs/` + the manifest | `defects.md` only | none | none (computes) |
 | 12 | `pipeline-verify` | every pipeline document under `docs/` (read-only) | `pipeline-verify-report.md` (derived) | none | none |
 
 All paths are under `docs/` in the *user's* project.
@@ -276,6 +281,37 @@ scaffold**; deployment **never blindly re-provisions** — partial state is veri
 against *the provider*, and provisioning the tracker can't account for stops the
 run.
 
+### 4.14 The visual-quality chain
+
+Taste is judged by people at two gates, both before the loop; everything after
+compares against what they approved.
+
+- **ux-foundations** owns the direction: research mode diverges, renders boards
+  (`docs/design-directions/`, disposable evidence, never an authority) and the
+  user chooses; `design_provenance` records `direction_review` and `references`;
+  design.md §1 carries the Visual Language. It also proposes each screen's
+  **Tier** (signature | standard) for the user to confirm.
+- **ui-design** owns signature-screen approval: the **signature pass** (anchor
+  mode, or per-feature when it never ran), the manifest v2 fields `tier`,
+  `visual_review` and `reference` (snapshots in `docs/design-snapshots/`),
+  `policy.visual_review_mode` (review | defer), the two-question anchor verdict,
+  and the v1 → v2 upgrade on first write.
+- **feature-implementation** preserves it: the screenshot loop against the
+  snapshot (mandatory for signature screens), a match being structure and
+  hierarchy plus token values; "visual comparison not performed" when nothing
+  can render — never a claimed match.
+- **acceptance-verification** audits it under the **evidence rule**: a
+  comparison against a named reference is evidence, an unanchored taste opinion
+  is not. "Not performed" is non-blocking, flagged like pending environment.
+- **sdlc-orchestrator** pauses only on `pending` / `changes-requested` reviews,
+  never on `deferred`; **pipeline-verify** checks the seams, gated per document.
+- **Values reach code one way:** tokens, through design.md's framework mapping
+  table when a framework brings theme variables, with scaffolding replacing any
+  default palette. Outside components realize only what the spec describes, are
+  restyled to tokens, and are recorded as `Design-candidate:` commit lines.
+- **Downstream compares against files and never touches a design tool** — the
+  adapter invariant holds.
+
 ## 5. Per-skill invariants
 
 Only what must not break. Full behaviour lives in each `SKILL.md`.
@@ -334,7 +370,9 @@ Only what must not break. Full behaviour lives in each `SKILL.md`.
 
 - Principle: **one shared core, defined once, plus a per-surface layer.** Don't
   collapse into a monolith or let surfaces become independent design systems. Stays
-  at system/spec level — no pixel-perfect screens, no component code.
+  at system/spec level — no pixel-perfect screens, no component code. One
+  exception: research mode's **direction boards** (`docs/design-directions/`),
+  disposable evidence for choosing — never an authority, never in the manifest.
 - **Two input classes with opposite rules:** pipeline documents are **read silently,
   never asked about**; the **design source is always asked, never assumed**
   (detection says what's *possible*, only the user says what's *wanted*). Don't
@@ -350,7 +388,9 @@ Only what must not break. Full behaviour lives in each `SKILL.md`.
   `ux-foundations.md` (plan-time; *references* design.md, never restates values).
 - **`design_provenance`** in `design.md` is a JSON block written in **every** mode
   (mode + fidelity always; `source` sub-object only in tool mode) — `ui-design`
-  reads it to drive its anchor recommendation. Keep it machine-readable.
+  reads it to drive its anchor recommendation. Keep it machine-readable. It also
+  carries **`direction_review`** (visual | text-only | neutral-chosen |
+  from-source; absent = before 2.1.0) and an optional `references` list.
   **Fidelity in tool mode is decided by the source, not the mode**: `exact` only
   when values were *read* (variables, a published design system), `mapped` when
   *inferred from a generated artifact's code*. `source.tool` is a stable slug —
@@ -364,9 +404,9 @@ Only what must not break. Full behaviour lives in each `SKILL.md`.
   verify instruction is the thing that matters, not a timestamp.
 - Hand-offs: the **SCR-ID screen inventory** feeds planning and ui-design;
   `design.md` + `tokens.json` are wired into the repo by scaffolding.
-- References: `elicitation-guide`, `source-modes`, `design-tool-integrations`,
-  `design-system-guide`, `surface-profile-guide`, `design-md-guide`,
-  `document-template`, `diagram-guide`.
+- References: `elicitation-guide`, `source-modes`, `visual-direction-guide`,
+  `design-tool-integrations`, `design-system-guide`, `surface-profile-guide`,
+  `design-md-guide`, `document-template`, `diagram-guide`.
 
 ### `implementation-planning`
 
@@ -458,9 +498,15 @@ Only what must not break. Full behaviour lives in each `SKILL.md`.
   absorbs all design-tool variance so **no downstream skill ever learns what a Figma
   node is**.
 - Three modes: anchor (2–3 compositionally demanding screens; recommendation
-  strength driven by `design_provenance`) → writes `docs/anchor-screens.md`;
+  strength driven by `design_provenance`, plus the **signature pass**, which is
+  never skipped while an unapproved signature screen exists) → writes
+  `docs/anchor-screens.md`;
   per-feature → `features/FEAT-*/ui-design.md`; re-verification after a `design.md`
   amendment.
+- **Tier is per screen** (from the inventory): standard screens take the
+  fallback policy; signature screens get a recorded `visual_review` and a
+  `reference` snapshot (or `null` with the reason). The system is pushed into a
+  tool only under the five push rules — offered, never automatic.
 - Design tools are treated **capability-first** (enumerate existing / generate from
   spec), interchangeable behind those two capabilities.
 - **Heading formats in `document-templates.md` are load-bearing** — manifest source
@@ -517,8 +563,9 @@ Only what must not break. Full behaviour lives in each `SKILL.md`.
   sovereign**; **every stop is a resumable state**.
 - Three run scopes (one stage / one feature cycle = default / run-until-blocked).
   Outcome routing: rework → implementation then re-verify, **bounded at 2 rework
-  cycles** before surfacing; design-defect / filed escalation / blocked task →
-  pause and surface toward the owner; plan-complete → close and **point at**
+  cycles** before surfacing; design-defect / filed escalation / blocked task /
+  `pending` or `changes-requested` signature review → pause and surface toward
+  the owner (`deferred` never pauses); plan-complete → close and **point at**
   `initial-deployment` (a pointer, not an invocation — it drives the loop, not the
   one-pass skills).
 - Every pause message carries four elements: what stopped, where (feature + stage +

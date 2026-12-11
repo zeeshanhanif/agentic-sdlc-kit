@@ -74,12 +74,45 @@ setting, a tunable) handles it **in the same task**, three steps:
 - Screens come from the manifest entry: **registered/generated** → realize
   from the source locator, conformance rules still binding (the tool design
   is the layout authority; the design system is the values authority);
-  **code-native** → build from the spec section, then the **screenshot loop**:
-  render, screenshot, compare against the spec and design.md, fix, re-render —
-  bounded by the same attempt rule as everything else.
-- **Tokens, never raw values.** design.md's Do/Don'ts are binding. A needed
-  value with no token is a design-system gap → escalation path, not a
-  hard-coded hex.
+  **code-native** → build from the spec section.
+- Then the **screenshot loop**, for every strategy: render, screenshot,
+  compare, fix, re-render — bounded by the same attempt rule as everything
+  else. **Mandatory for signature screens**, recommended for standard ones.
+  - Compare against the entry's `reference` snapshot (layout) and design.md
+    (values) — files on disk, never a fetch from a design tool. An entry with
+    `visual_review: deferred` or no snapshot compares against the spec and
+    design.md.
+  - **A match means the same structure and hierarchy**: layout regions and
+    their arrangement, what leads, grouping, primary-action placement, the
+    signature element present — and values that come from tokens. Text,
+    real data and pixel-level difference don't count; chasing them burns the
+    attempt budget. Compare at the snapshot's viewport; other breakpoints
+    against the spec's responsive notes.
+  - Render through the project's E2E framework when it has one (no new
+    runner). The capture is a verification step: don't commit its script or
+    images unless the project already keeps visual tests.
+  - Nothing can render → record "visual comparison not performed" in the
+    task's commit message and the delivery summary. Never claim a match
+    nobody saw.
+- **Build from the system's component layer, tokens never raw values.**
+  The layer is design.md's components plus, when a framework is mandated,
+  any component in its catalogue, themed through design.md's framework
+  mapping table. design.md's Do/Don'ts are binding.
+  - An outside component (a marketplace component, a copied block, another
+    package) may **realize what the spec already describes** — never add a
+    visual element the spec lacks. Restyle it fully to tokens within the
+    task. For complex behaviour (dialogs, menus, date pickers) prefer an
+    unstyled behaviour library, one the project already has first; a new
+    dependency is recorded like any other deviation.
+  - Record each outside component as a design-system candidate: a
+    `Design-candidate: <component>, <where used>, restyled from <source>`
+    line in the task's commit message, plus the delivery summary. A later
+    ux-foundations amendment finds them with
+    `git log --grep '^Design-candidate:'`.
+  - This is the small-and-design-consistent path; it doesn't pause the
+    loop. **Escalate only for a new design decision**: a value with no
+    token, a colour role or pattern the system lacks, or a change to an
+    approved signature screen's layout — never a hard-coded hex.
 - State supplements in the manifest (empty/loading/error specs) are part of
   the screen — not optional polish.
 

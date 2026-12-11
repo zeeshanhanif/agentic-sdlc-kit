@@ -104,11 +104,15 @@ Determine the mode from context and intent; confirm when ambiguous:
 
 **Anchor recommendation gradient** (state it, let the user decide — anchors
 are recommended, never mandatory): *strongly suggested* when design.md's
-provenance is research mode or non-technical stakeholders must sign off;
+provenance is research mode, its `direction_review` is `text-only`, or
+non-technical stakeholders must sign off;
 *suggested* for image-extraction or ingestion provenance (the translation was
 never visually validated); *skip* for tool-sourced systems (mode 4 — the key
 screens already exist) and framework-constrained projects. Cost framing: an
-anchor pass is hours; a system amendment discovered at feature 5 is not.
+anchor pass is hours; a system amendment discovered at feature 5 is not. The
+gradient governs composition anchors only: every signature screen without an
+approval goes through the **signature pass** before the loop, whatever the
+provenance (see `references/strategy-guide.md`).
 
 **First-feature-as-implicit-anchor:** in per-feature mode, if no anchor ever
 ran and the manifest is empty, treat this feature's screens with anchor-level
@@ -119,7 +123,7 @@ system amendments, not just screen correctness.
 
 Anchor mode: pick 2–3 screens with the user — the most compositionally
 demanding and stakeholder-visible from the inventory (a dense data screen, a
-key flow screen), not the easiest.
+key flow screen), not the easiest — plus every unapproved signature screen.
 
 Per-feature mode — first resolve **which feature, deterministically**: if the
 user named one (by FEAT ID or name), use it — explicit naming is the only
@@ -146,7 +150,8 @@ Read `references/strategy-guide.md`. For each SCR ID:
 3. **Not found** → the project's **routing policy**: **Strategy C:
    code-native spec** (default) or **Strategy B: generate** via a connected
    design tool. The policy is asked once on first run, recorded in the manifest
-   header, applied thereafter, overridable per screen.
+   header, applied thereafter, overridable per screen. Fallback is
+   tier-aware: signature screens take the signature pass (strategy-guide.md).
 
 **When no design tool is connected but one is wanted** (the user asked to
 register or generate, or the policy is "generate"): never silently downgrade
@@ -177,8 +182,9 @@ Per-feature mode: `ui-design.md` in the feature folder — per screen: the spec
 or source reference, composition (which design.md components), states,
 contract bindings, decisions, escalations. Anchor mode: `anchor-screens.md`
 **opening with the verdict** that is anchor mode's whole point — **does the
-system compose?** — with any system amendments proposed. Keep prose here; the
-manifest stays the machine index.
+system compose?** and **does it meet the Visual Language?** (the second needs
+the user's recorded sign-off) — with any system amendments proposed. Keep
+prose here; the manifest stays the machine index.
 
 ### Phase 5 — Verify
 
@@ -194,7 +200,8 @@ Summarize per screen: strategy, source, states, escalations. Anchor mode
 additionally states plainly: "anchor designs are registered in
 design-manifest.json; the design system itself is unchanged" — or, when
 escalations were filed, "amendments proposed toward ux-foundations: <list>" —
-so it's explicit that no ux-foundations document was written by this skill.
+so it's explicit that no ux-foundations document was written by this skill —
+and counts the signature reviews ("3 approved, 1 deferred").
 Live-computed progress ("FEAT-004 screens designed — manifest now covers 9 of 27 inventory
 screens"; computed, never stored). Handoff: implementation consumes
 tasks.md + the manifest (+ ui-design.md for the specs); code-native screens
@@ -217,5 +224,7 @@ tool's API — downstream reads the manifest only.
   regenerated; fallbacks followed the recorded policy.
 - Zero silent forks: every off-system element was corrected or escalated.
 - States coverage is honest — gaps recorded, not glossed.
+- Every signature screen has a recorded visual review — approved, or
+  honestly deferred.
 - A fresh implementation session can build any screen from the manifest +
   specs without knowing which tool (if any) was involved.

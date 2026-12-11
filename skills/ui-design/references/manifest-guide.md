@@ -20,16 +20,30 @@ of the RTM.
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "policy": {
     "fallback": "code-native",
-    "note": "asked once on first run; overridable per screen"
+    "note": "asked once on first run; overridable per screen",
+    "visual_review_mode": "review",
+    "system_push": { "tool": "claude-design", "design_md_date": "2026-07-16" }
   },
   "screens": {
+    "SCR-WEB-001": {
+      "name": "Landing",
+      "surface": "WEB",
+      "feature": "anchor",
+      "tier": "signature",
+      "strategy": "generated",
+      "source": { "tool": "claude-design", "locator": "…" },
+      "reference": "design-snapshots/SCR-WEB-001.png",
+      "visual_review": { "result": "approved", "by": "user",
+                         "date": "2026-07-17", "option": "B" }
+    },
     "SCR-WEB-004": {
       "name": "Sign-in",
       "surface": "WEB",
       "feature": "FEAT-004",
+      "tier": "standard",
       "strategy": "registered",
       "source": {
         "tool": "figma",
@@ -56,6 +70,9 @@ of the RTM.
 }
 ```
 
+(SCR-WEB-001's `states`, `contract_bindings`, `conformance`, and `status` are
+omitted for brevity; every entry carries them.)
+
 Field notes:
 - **Key = SCR ID**, unique — one entry per screen, ever. A screen reused by a
   later feature updates its entry (bindings may grow); it never duplicates.
@@ -72,6 +89,41 @@ Field notes:
 - **`conformance`**: pass / corrected / escalation-pending, with the specifics.
 - **`status`**: `designed` | `escalation-pending` | `rework-needed` (set by
   re-verification when a design.md amendment invalidates the screen).
+- **`tier`**: `signature` | `standard`, copied from the inventory's Tier
+  column (no column = `standard`). Every entry in a version-2 file has one.
+- **`visual_review`** (signature entries only): `result` is `approved` |
+  `changes-requested` | `pending` | `deferred`. `by` is free text — `user`
+  (the default; never ask "who approved?" unprompted), a name or role the user
+  gives, or `source` (approved by confirming a registration from the user's
+  own tool). It's a record, not access control. `option` names the chosen
+  option when options were offered; `note` carries context ("designed before
+  2.1.0", "no snapshot: Make files can't be captured"). Deferred entries have
+  no `by`.
+- **`reference`** (signature entries, once approved): the snapshot downstream
+  skills compare against — a PNG, or the standalone HTML mock itself, under
+  `docs/design-snapshots/`, named by SCR ID, path relative to `docs/` like
+  every other locator. It must resolve. When no snapshot can be made, it's
+  `null` with the reason in `visual_review.note`, and comparisons fall back to
+  the spec and design.md. Downstream never fetches from a tool.
+- **`policy.visual_review_mode`**: `review` (default when absent) | `defer` —
+  the user's answer to "review the signature screens now, or defer and run
+  unattended?". Under `defer`, unapproved signature screens are recorded
+  `deferred` instead of pausing for a review.
+- **`policy.system_push`**: the tool and design.md "Last updated" date of the
+  last push of the system into a design tool. Absent = never pushed. Read it
+  before generating (strategy-guide.md).
+
+## Versions and upgrade
+
+- **Version 1** (before 2.1.0) is read as every screen `standard`, no
+  reviews. Never fail on it.
+- **The first write by this version upgrades it in place:** set `version: 2`,
+  write `tier` on every existing entry (from the inventory; missing =
+  `standard`), and give signature entries that have no review
+  `visual_review: { "result": "deferred", "note": "designed before 2.1.0" }`.
+  Nothing else changes meaning.
+- After the upgrade, every entry carries `tier`, so a missing one is a real
+  defect, not an old entry.
 
 ## Write rules
 
@@ -81,7 +133,10 @@ Field notes:
   removed from the inventory (tombstoned SCR) gets `status: removed`,
   mirroring the pipeline's tombstone discipline.
 - **The policy header is written once** (first run that needs a fallback) and
-  changed only by explicit user instruction.
+  changed only by explicit user instruction — except `system_push`, which this
+  skill updates after every push.
+- **Snapshots** in `docs/design-snapshots/` are written by this skill only,
+  like the manifest itself.
 - **Locators must resolve at write time** — a manifest entry pointing at
   nothing is a verification failure, not a TODO.
 - If the file doesn't exist, create it on first write. JSON stays

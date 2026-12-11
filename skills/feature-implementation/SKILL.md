@@ -63,8 +63,8 @@ agentic implementation:
 6. **Convention conformance by construction.** Code follows the conventions
    technical-design §2 surveyed. UI realizes screens from ui-design.md/the
    manifest **through the design system** — tokens, never raw values;
-   design.md's do/don'ts are binding — with the screenshot loop for
-   code-native screens (bounded, per discipline 4). Boundary/lint rules run
+   design.md's do/don'ts are binding — with the screenshot loop (mandatory
+   for signature screens; bounded, per discipline 4). Boundary/lint rules run
    as part of every task's verification, not at the end. *(Kills: convention
    drift and design-system forks.)*
 7. **Git is the checkpoint mechanism.** Commit per completed task —
