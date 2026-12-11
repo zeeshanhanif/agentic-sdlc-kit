@@ -30,6 +30,7 @@ downstream, and no skill invents an ID it can't resolve.
 - [The pipeline at a glance](#the-pipeline-at-a-glance)
 - [Install](#install)
 - [Running the pipeline end to end](#running-the-pipeline-end-to-end)
+- [Pipeline paths by design source](#pipeline-paths-by-design-source)
 - [What lands on disk](#what-lands-on-disk)
 - [How twelve skills stay one system](#how-twelve-skills-stay-one-system)
 - **The skills**
@@ -381,6 +382,41 @@ Add a CSV export feature to the system.       # walks the amendment chain first
 Orders double-charge on retry — fix it.       # defect ledger → failing test → scoped fix → re-verify
 Project status.                               # computed view, stored nowhere
 ```
+
+---
+
+## Pipeline paths by design source
+
+[`docs/pipeline-paths-by-mode.md`](docs/pipeline-paths-by-mode.md) is a one-page
+map of how a run changes with one answer: where `ux-foundations` takes the visual
+direction from — research, reference images, a design file, or a connected design
+tool. Most of the pipeline runs the same in every mode; this page shows the steps
+that don't, and where you're asked to judge how things look.
+
+**What's in it:**
+
+- **The two visual gates** — a flowchart of the only two places you judge the look,
+  both before any feature is built: choosing the direction (`ux-foundations`) and
+  approving the signature screens (`ui-design`'s signature pass, or deferring it).
+  Everything after compares against what you approved.
+- **The path per mode** — every pipeline step marked *gate*, *new*, *unchanged*, or
+  *skipped*, with Mode 4 split three ways by how much of the design already lives in
+  the tool: all screens, some, or the system only.
+- **Notes per mode, unattended runs, and older projects** — what deferring the
+  reviews does, and what happens the first time `ui-design` rewrites a manifest from
+  before 2.1.0.
+
+**Read it:**
+
+- **before running `ux-foundations`**, to choose a source mode knowing the review
+  work each one brings: research adds a rendered-direction gate; a design tool that
+  already holds every screen is the lightest path;
+- **before an unattended run**, to see which pauses remain;
+- **when upgrading a project started before 2.1.0**, to see what changes and what
+  doesn't.
+
+It's a reader's guide, not a skill input: no skill reads it, and each skill's
+`SKILL.md` stays the authority.
 
 ---
 

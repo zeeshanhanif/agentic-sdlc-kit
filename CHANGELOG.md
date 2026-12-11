@@ -41,6 +41,7 @@ feature loop, and everything after compares against what you approved.
   2.1.0.
 - **Pipeline paths by UX source mode** — a new user guide under docs showing
   how each source mode moves through the pipeline and where the gates sit.
+  The README gives it its own section: what's in it and when to read it.
 
 ### Changed
 - **`feature-implementation`** runs the screenshot loop for every strategy,
